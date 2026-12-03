@@ -1,0 +1,24 @@
+MOBILNÍ WIREFRAME — PEAKPATH (úvodní stránka index.html)
+
+Návrh má šířku 390 px (běžný telefon). První obrazovka (390 × 844 px)
+je nakreslená ve skutečné velikosti, přerušovaná čára značí její konec.
+Obsah pod ní je kvůli přehlednosti zmenšený a pokračuje posouváním dolů.
+Čísla v kroužcích odpovídají bodům níže.
+
+1. Navbar – logo PEAKPATH vlevo a hamburger tlačítko vpravo. Po kliknutí
+   se pod ním rozbalí menu se 7 odkazy (na počítači je menu vidět celé).
+2. Carousel – fotografie hor přes celou šířku, krátký nadtitulek, nadpis,
+   popis a tlačítko. Tři snímky se samy střídají, dole jsou indikátory.
+   Šipky vlevo/vpravo jsou na mobilu skryté, snímky lze přepnout indikátory.
+3. Úvod – nadpis „Výlety, které stojí za to.“, krátký text a odkaz na O projektu.
+4. Kategorie – tři Bootstrap karty (ikona, nadpis, text, odkaz). Na mobilu
+   jsou pod sebou, na tabletu a počítači vedle sebe ve třech sloupcích.
+5. Doporučené trasy – tlačítko na databázi 50 tras a čtyři karty s fotkou,
+   zemí, náročností a tlačítkem „Detail trasy“, které otevře Modal.
+   Na mobilu je jedna karta na řádek, na počítači čtyři vedle sebe.
+6. Statistiky a výzva – čtyři čísla v mřížce 2 × 2 a tmavý panel
+   s tlačítkem „Naplánovat výlet“ (vede na formulář na stránce Kontakt).
+7. Patička – značka, rychlé odkazy, tlačítko plánovače, copyright
+   a odkaz na autory fotografií.
+
+Jde o strukturální wireframe (rozvržení prvků), ne o finální grafický návrh.

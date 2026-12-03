@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Praktický seznam turistické výbavy a tipy na přípravu na horské túry.">
+    <meta name="theme-color" content="#153f36">
+    <title>PeakPath | Výbava</title>
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+    <!-- Bootstrap, Bootstrap Icons a vlastní styl -->
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Hlavní navigace">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                    <span class="brand-mark"><i class="bi bi-compass" aria-hidden="true"></i></span>
+                    <span>PEAK<span class="brand-accent">PATH</span></span>
+                </a>
+
+                <button class="navbar-toggler border-0" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Otevřít navigaci">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1" aria-hidden="true"></i>Domů</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="trasy.html"><i class="bi bi-signpost-split me-1" aria-hidden="true"></i>Trasy</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="regiony.html"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Regiony</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="vybava.html">
+                                <i class="bi bi-backpack me-1" aria-hidden="true"></i>Výbava
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="galerie.html"><i class="bi bi-images me-1" aria-hidden="true"></i>Galerie</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="o-projektu.html"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>O projektu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="kontakt.html"><i class="bi bi-envelope me-1" aria-hidden="true"></i>Kontakt</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumb-band">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">Domů</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Výbava</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <main id="main-content">
+
+        <!-- Úvod stránky -->
+        <section class="page-intro">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-9">
+                        <span class="eyebrow"><i class="bi bi-compass me-2" aria-hidden="true"></i>PŘIPRAV SE NA CESTU</span>
+                        <h1 class="display-5 fw-bold mt-3 mb-3">Dobré boty. Dobrý plán.</h1>
+                        <p class="lead muted-lead mb-0">
+                            Nemusíš mít drahou výbavu. Důležité je vědět, co tě čeká,
+                            a vzít si rozumné věci pro terén i počasí.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-space pt-4">
+            <div class="container">
+
+                <!-- Karty s výbavou -->
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+                    <div class="col">
+                        <article class="card gear-card h-100 border-0">
+                            <div class="card-body p-4">
+                                <span class="feature-icon feature-icon-sm"><i class="bi bi-backpack" aria-hidden="true"></i></span>
+                                <h3 class="h5 mt-3">Základní vybavení</h3>
+                                <p class="text-secondary mb-0">
+                                    Malý až střední batoh, nabitý mobil, offline mapa, powerbanka, kapesníky a hotovost.
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card gear-card h-100 border-0">
+                            <div class="card-body p-4">
+                                <span class="feature-icon feature-icon-sm"><i class="bi bi-layers" aria-hidden="true"></i></span>
+                                <h3 class="h5 mt-3">Oblečení</h3>
+                                <p class="text-secondary mb-0">Pohodlné turistické boty, funkční vrstvy, nepromokavá bunda a náhradní ponožky.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card gear-card h-100 border-0">
+                            <div class="card-body p-4">
+                                <span class="feature-icon feature-icon-sm"><i class="bi bi-cup-straw" aria-hidden="true"></i></span>
+                                <h3 class="h5 mt-3">Jídlo a pití</h3>
+                                <p class="text-secondary mb-0">Dostatek vody, svačina na cestu a něco rychlého pro chvíle, kdy energie klesne.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card gear-card h-100 border-0">
+                            <div class="card-body p-4">
+                                <span class="feature-icon feature-icon-sm"><i class="bi bi-shield-check" aria-hidden="true"></i></span>
+                                <h3 class="h5 mt-3">Bezpečnost</h3>
+                                <p class="text-secondary mb-0">Předpověď, plán návratu, základní lékárnička a informace pro někoho blízkého.</p>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card gear-card h-100 border-0">
+                            <div class="card-body p-4">
+                                <span class="feature-icon feature-icon-sm"><i class="bi bi-snow2" aria-hidden="true"></i></span>
+                                <h3 class="h5 mt-3">Zimní výbava</h3>
+                                <p class="text-secondary mb-0">Teplé rukavice, čepice, nesmeky podle podmínek, čelovka a větší časová rezerva.</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="row g-4 g-lg-5 mt-3">
+
+                    <!-- Accordion: výbava podle počasí -->
+                    <div class="col-lg-6">
+                        <span class="eyebrow">PRAKTICKÁ PŘÍPRAVA</span>
+                        <h2 class="section-title mt-3">Co zabalit podle počasí?</h2>
+                        <p class="text-secondary">To, co funguje v září za slunce, nemusí stačit v listopadu na zasněženém hřebeni.</p>
+
+                        <div class="accordion" id="weatherAccordion">
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#weather-sunny"
+                                            aria-expanded="true" aria-controls="weather-sunny">
+                                        Slunečno a teplo
+                                    </button>
+                                </h3>
+                                <div id="weather-sunny" class="accordion-collapse collapse show" data-bs-parent="#weatherAccordion">
+                                    <div class="accordion-body">
+                                        Voda navíc, opalovací krém, sluneční brýle a lehká pokrývka hlavy. Mysli na stín a pauzy.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#weather-rain"
+                                            aria-expanded="false" aria-controls="weather-rain">
+                                        Déšť a mokro
+                                    </button>
+                                </h3>
+                                <div id="weather-rain" class="accordion-collapse collapse" data-bs-parent="#weatherAccordion">
+                                    <div class="accordion-body">
+                                        Nepromokavá vrstva, obal na batoh, náhradní ponožky a obuv s přilnavou podrážkou.
+                                        Mokré kořeny a skály kloužou.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h3 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#weather-snow"
+                                            aria-expanded="false" aria-controls="weather-snow">
+                                        Sníh a mráz
+                                    </button>
+                                </h3>
+                                <div id="weather-snow" class="accordion-collapse collapse" data-bs-parent="#weatherAccordion">
+                                    <div class="accordion-body">
+                                        Teplé vrstvy, čelovka, rukavice a vhodná protiskluzová výbava.
+                                        U horských tras ověř sněhové podmínky a lavinové riziko.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kontrolní seznam (checkboxy) -->
+                    <div class="col-lg-6">
+                        <div class="checklist-panel">
+                            <span class="eyebrow">PŘED ODCHODEM</span>
+                            <h2 class="h3 mt-3">Rychlý kontrolní seznam</h2>
+                            <p class="text-secondary">Zaškrtni, co už máš připravené. Stav se ukládá pouze v této otevřené stránce.</p>
+
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <div class="form-check checklist-item">
+                                        <input type="checkbox" class="form-check-input" id="check-0">
+                                        <label class="form-check-label" for="check-0">Pevné boty a vhodné oblečení</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check checklist-item">
+                                        <input type="checkbox" class="form-check-input" id="check-1">
+                                        <label class="form-check-label" for="check-1">Voda a svačina</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check checklist-item">
+                                        <input type="checkbox" class="form-check-input" id="check-2">
+                                        <label class="form-check-label" for="check-2">Nabitý mobil a offline mapa</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check checklist-item">
+                                        <input type="checkbox" class="form-check-input" id="check-3">
+                                        <label class="form-check-label" for="check-3">Zkontrolované počasí</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check checklist-item">
+                                        <input type="checkbox" class="form-check-input" id="check-4">
+                                        <label class="form-check-label" for="check-4">Zvolená trasa a čas návratu</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-check checklist-item">
+                                        <input type="checkbox" class="form-check-input" id="check-5">
+                                        <label class="form-check-label" for="check-5">Lékárnička podle potřeby</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 d-flex flex-wrap gap-2">
+                                <a href="kontakt.html" class="btn btn-primary">
+                                    Naplánovat výlet <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                </a>
+                                <button type="button" id="resetChecklist" class="btn btn-outline-secondary">Zrušit zaškrtnutí</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning border-0 mt-5" role="note">
+                    <i class="bi bi-exclamation-triangle me-2" aria-hidden="true"></i>
+                    V horách se podmínky mění rychle. V zimě a v exponovaném terénu nepodceňuj aktuální výstrahy ani omezení tras.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Patička -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4 align-items-start">
+                <div class="col-md-5">
+                    <a href="index.html" class="footer-brand"><i class="bi bi-compass me-2" aria-hidden="true"></i>PEAKPATH</a>
+                    <p class="mt-3 mb-0 text-footer">Inspirace na jednodenní túry, výhledy a poctivá dobrodružství za humny.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-heading">Rychlé odkazy</div>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="trasy.html">Databáze tras</a>
+                        <a href="regiony.html">Kam vyrazit</a>
+                        <a href="vybava.html">Co si sbalit</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="footer-heading">Naplánuj další výlet</div>
+                    <a class="btn btn-outline-light btn-sm mt-2" href="kontakt.html">
+                        Otevřít plánovač <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <hr class="footer-rule">
+
+            <div class="d-flex flex-column flex-md-row gap-2 justify-content-between small">
+                <span>© 2026 PeakPath · Semestrální projekt</span>
+                <span>Fotografie: Wikimedia Commons · <a href="o-projektu.html#zdroje-fotografii">autoři a licence</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Skripty -->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

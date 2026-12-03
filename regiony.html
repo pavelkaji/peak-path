@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Tipy na horské regiony a výlety v Česku, na Slovensku a v Polsku.">
+    <meta name="theme-color" content="#153f36">
+    <title>PeakPath | Regiony</title>
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+    <!-- Bootstrap, Bootstrap Icons a vlastní styl -->
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Hlavní navigace">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                    <span class="brand-mark"><i class="bi bi-compass" aria-hidden="true"></i></span>
+                    <span>PEAK<span class="brand-accent">PATH</span></span>
+                </a>
+
+                <button class="navbar-toggler border-0" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Otevřít navigaci">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1" aria-hidden="true"></i>Domů</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="trasy.html"><i class="bi bi-signpost-split me-1" aria-hidden="true"></i>Trasy</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="regiony.html">
+                                <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Regiony
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="vybava.html"><i class="bi bi-backpack me-1" aria-hidden="true"></i>Výbava</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="galerie.html"><i class="bi bi-images me-1" aria-hidden="true"></i>Galerie</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="o-projektu.html"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>O projektu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="kontakt.html"><i class="bi bi-envelope me-1" aria-hidden="true"></i>Kontakt</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumb-band">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">Domů</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Regiony</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <main id="main-content">
+
+        <!-- Úvod stránky -->
+        <section class="page-intro">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-9">
+                        <span class="eyebrow"><i class="bi bi-compass me-2" aria-hidden="true"></i>POHOŘÍ A REGIONY</span>
+                        <h1 class="display-5 fw-bold mt-3 mb-3">Tři země. Stovky možností.</h1>
+                        <p class="lead muted-lead mb-0">
+                            Přepni si zemi a objev oblasti, které stojí za návštěvu.
+                            Od beskydských lesů po tatranská jezera.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-space pt-4">
+            <div class="container">
+
+                <!-- Tabs: přepínání zemí -->
+                <ul class="nav nav-tabs country-tabs" id="countriesTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="tab-cesko-tab" type="button" role="tab"
+                                data-bs-toggle="tab" data-bs-target="#tab-cesko"
+                                aria-controls="tab-cesko" aria-selected="true">Česko</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab-slovensko-tab" type="button" role="tab"
+                                data-bs-toggle="tab" data-bs-target="#tab-slovensko"
+                                aria-controls="tab-slovensko" aria-selected="false">Slovensko</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab-polsko-tab" type="button" role="tab"
+                                data-bs-toggle="tab" data-bs-target="#tab-polsko"
+                                aria-controls="tab-polsko" aria-selected="false">Polsko</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="countriesTabsContent">
+
+                    <!-- Tab 1: Česko -->
+                    <div class="tab-pane fade show active" id="tab-cesko" role="tabpanel" aria-labelledby="tab-cesko-tab" tabindex="0">
+                        <div class="region-panel">
+                            <h2 class="h3">Česko: co stojí za návštěvu?</h2>
+                            <p class="section-intro">Beskydy, Jeseníky a Krkonoše nabízejí trasy na pohodové odpoledne i pořádnou horskou výzvu.</p>
+
+                            <h3 class="h5 mt-5 mb-3">Tři zajímavé oblasti</h3>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="region-mini h-100">
+                                        <span class="region-number">01</span>
+                                        <h4 class="h5">Beskydy</h4>
+                                        <p class="mb-0 text-secondary">Lesnaté hřebeny, Lysá hora a výhledy na Moravu.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="region-mini h-100">
+                                        <span class="region-number">02</span>
+                                        <h4 class="h5">Jeseníky</h4>
+                                        <p class="mb-0 text-secondary">Horské louky, vodopády a nejvyšší vrchol Moravy.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="region-mini h-100">
+                                        <span class="region-number">03</span>
+                                        <h4 class="h5">Krkonoše</h4>
+                                        <p class="mb-0 text-secondary">Vysokohorská krajina, ledovcová údolí a Sněžka.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 class="h5 mt-5 mb-3">Tipy na výlety</h3>
+                            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+                                <div class="col">
+                                    <article class="card trip-card h-100 border-0">
+                                        <img src="assets/img/routes/lysa-hora.webp" class="card-img-top trip-image" loading="lazy"
+                                             alt="Zasněžený vrchol Lysé hory s vysílačem v Beskydech">
+                                        <div class="card-body p-3">
+                                            <h4 class="h6 mb-1">Lysá hora</h4>
+                                            <p class="small text-secondary mb-2">Beskydy · náročnější výstup</p>
+                                            <a class="text-link small" href="trasy.html?trasa=Lys%C3%A1%20hora">
+                                                Najít v tabulce <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </article>
+                                </div>
+                                <div class="col">
+                                    <article class="card trip-card h-100 border-0">
+                                        <img src="assets/img/routes/praded.webp" class="card-img-top trip-image" loading="lazy"
+                                             alt="Vrcholové partie Pradědu od rozcestí Nad Ovčárnou">
+                                        <div class="card-body p-3">
+                                            <h4 class="h6 mb-1">Praděd</h4>
+                                            <p class="small text-secondary mb-2">Jeseníky · pohodlnější varianta</p>
+                                            <a class="text-link small" href="trasy.html?trasa=Prad%C4%9Bd">
+                                                Najít v tabulce <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </article>
+                                </div>
+                                <div class="col">
+                                    <article class="card trip-card h-100 border-0">
+                                        <img src="assets/img/routes/snezka.webp" class="card-img-top trip-image" loading="lazy"
+                                             alt="Kužel Sněžky nad horskými loukami v Krkonoších">
+                                        <div class="card-body p-3">
+                                            <h4 class="h6 mb-1">Sněžka</h4>
+                                            <p class="small text-secondary mb-2">Krkonoše · horský vrchol</p>
+                                            <a class="text-link small" href="trasy.html?trasa=Sn%C4%9B%C5%BEka">
+                                                Najít v tabulce <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </article>
+                                </div>
+                                <div class="col">
+                                    <article class="card trip-card h-100 border-0">
+                                        <img src="assets/img/routes/pustevny-radhost.webp" class="card-img-top trip-image" loading="lazy"
+                                             alt="Podzimní Pustevny, výchozí místo cesty na Radhošť">
+                                        <div class="card-body p-3">
+                                            <h4 class="h6 mb-1">Radhošť</h4>
+                                            <p class="small text-secondary mb-2">Beskydy · vyhlídkový hřeben</p>
+                                            <a class="text-link small" href="trasy.html?trasa=Radho%C5%A1%C5%A5">
+                                                Najít v tabulce <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-soft mt-4 mb-0">
+                                <i class="bi bi-lightbulb me-2" aria-hidden="true"></i><strong>Tip na cestu:</strong>
+                                V Krkonoších sleduj pravidla národního parku a aktuální uzavírky. V Jeseníkách počítej i v létě s větrem.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 2: Slovensko -->
+                    <div class="tab-pane fade" id="tab-slovensko" role="tabpanel" aria-labelledby="tab-slovensko-tab" tabindex="0">
+                        <div class="region-panel">
+                            <h2 class="h3">Slovensko: co stojí za návštěvu?</h2>
+                            <p class="section-intro">Skalní soutěsky a ostré hřebeny. Slovensko překvapí i na jednodenním výletu bez přespání.</p>
+
+                            <h3 class="h5 mt-5 mb-3">Tři zajímavé oblasti</h3>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="region-mini h-100">
+                                        <span class="region-number">01</span>
+                                        <h4 class="h5">Malá Fatra</h4>
+                                        <p class="mb-0 text-secondary">Výstupy na Kľak a Rozsutec, dramatické hřebeny.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="region-mini h-100">
+                                        <span class="region-number">02</span>
+                                        <h4 class="h5">Strážovské vrchy</h4>
+                                        <p class="mb-0 text-secondary">Skalní města, vyhlídky a klidnější stezky.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="region-mini h-100">
+                                        <span class="region-number">03</span>
+                                        <h4 class="h5">Tatry</h4>
+                                        <p class="mb-0 text-secondary">Vysoké vrcholy, plesa a alpský charakter terénu.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 class="h5 mt-5 mb-3">Tipy na výlety</h3>
+                            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+                                <div class="col">
+                                    <article class="card trip-card h-100 border-0">
+                                        <img src="assets/img/routes/sulovske-skaly.webp" class="card-img-top trip-image" loading="lazy"
+                                             alt="Výhled ze Súľovského hradu na podzimní skalní věže">
+                                        <div class="card-body p-3">
+                                            <h4 class="h6 mb-1">Súľovské skaly</h4>
+                                            <p class="small text-secondary mb-2">Súľov · skalní průchody</p>
+                                            <a class="text-link small" href="trasy.html?trasa=S%C3%BA%C4%BEovsk%C3%A9%20skaly">
+                                                Najít v tabulce <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </article>
+                                </div>
+                                <div class="col">
+                                    <article class="card trip-card h-100 border-0">
+                                        <img src="assets/img/routes/klak.webp" class="card-img-top trip-image" loading="lazy"
+                                             alt="Skalnatý vrchol Kľaku s křížem v Lúčanské Malé Fatře">
+                                        <div class="card-body p-3">
+                                            <h4 class="h6 mb-1">Kľak</h4>
+                                            <p class="small text-secondary mb-2">Malá Fatra · panoramatický vrchol</p>
+                                            <a class="text-link small" href="trasy.html?trasa=K%C4%BEak">
+                                                Najít v tabulce <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </article>
+                                </div>
+                                <div class="col">
+                                    <article class="card trip-card h-100 border-0">
+                                        <img src="assets/img/routes/strazov.webp" class="card-img-top trip-image" loading="lazy"
+                                             alt="Kříž na Strážově s výhledem do zeleného údolí">
+                                        <div class="card-body p-3">
+                                            <h4 class="h6 mb-1">Strážov</h4>
+                                            <p class="small text-secondary mb-2">Strážovské vrchy · výstup</p>
+                                            <a class="text-link small" href="trasy.html?trasa=Str%C3%A1%C5%BEov">
+                                                Najít v tabulce <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </article>
+                                </div>
+                                <div class="col">
+                                    <article class="card trip-card h-100 border-0">
+                                        <img src="assets/img/routes/popradske-pleso.webp" class="card-img-top trip-image" loading="lazy"
+                                             alt="Popradské pleso s horskou chatou pod štíty Vysokých Tater">
+                                        <div class="card-body p-3">
+                                            <h4 class="h6 mb-1">Popradské pleso</h4>
+                                            <p class="small text-secondary mb-2">Tatry · horské jezero</p>
+                                            <a class="text-link small" href="trasy.html?trasa=Popradsk%C3%A9%20pleso">
+                                                Najít v tabulce <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-soft mt-4 mb-0">
+                                <i class="bi bi-lightbulb me-2" aria-hidden="true"></i><strong>Tip na cestu:</strong>
+                                V Tatrách platí sezónní omezení některých tras. V náročnějším terénu mohou být řetězy a exponované úseky.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tab 3: Polsko -->
+                    <div class="tab-pane fade" id="tab-polsko" role="tabpanel" aria-labelledby="tab-polsko-tab" tabindex="0">
+                        <div class="region-panel">
+                            <h2 class="h3">Polsko: co stojí za návštěvu?</h2>
+                            <p class="section-intro">Polská strana Tater i beskydské hřebeny jsou skvělou alternativou pro výlet přes hranice.</p>
+
+                            <h3 class="h5 mt-5 mb-3">Tři zajímavé oblasti</h3>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <div class="region-mini h-100">
+                                        <span class="region-number">01</span>
+                                        <h4 class="h5">Tatry</h4>
+                                        <p class="mb-0 text-secondary">Morskie Oko, horská plesa a dramatické štíty.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="region-mini h-100">
+                                        <span class="region-number">02</span>
+                                        <h4 class="h5">Beskid Żywiecki</h4>
+                                        <p class="mb-0 text-secondary">Babia Góra, Pilsko a dlouhé horské hřebeny.</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="region-mini h-100">
+                                        <span class="region-number">03</span>
+                                        <h4 class="h5">Karkonosze</h4>
+                                        <p class="mb-0 text-secondary">Žulové skály, ledovcové kary a Sněžka.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <h3 class="h5 mt-5 mb-3">Tipy na výlety</h3>
+                            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+                                <div class="col">
+                                    <article class="card trip-card h-100 border-0">
+                                        <img src="assets/img/routes/morskie-oko.webp" class="card-img-top trip-image" loading="lazy"
+                                             alt="Ranní odraz tatranských štítů na hladině Morskiego Oka">
+                                        <div class="card-body p-3">
+                                            <h4 class="h6 mb-1">Morskie Oko</h4>
+                                            <p class="small text-secondary mb-2">Tatry · cesta k jezeru</p>
+                                            <a class="text-link small" href="trasy.html?trasa=Morskie%20Oko">
+                                                Najít v tabulce <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </article>
+                                </div>
+                                <div class="col">
+                                    <article class="card trip-card h-100 border-0">
+                                        <img src="assets/img/routes/babia-gora.webp" class="card-img-top trip-image" loading="lazy"
+                                             alt="Kamenitá stezka pod vrcholem Babí hory">
+                                        <div class="card-body p-3">
+                                            <h4 class="h6 mb-1">Babia Góra</h4>
+                                            <p class="small text-secondary mb-2">Beskidy · otevřený hřeben</p>
+                                            <a class="text-link small" href="trasy.html?trasa=Babia%20G%C3%B3ra">
+                                                Najít v tabulce <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </article>
+                                </div>
+                                <div class="col">
+                                    <article class="card trip-card h-100 border-0">
+                                        <img src="assets/img/routes/sniezka-zima.webp" class="card-img-top trip-image" loading="lazy"
+                                             alt="Zasněžená cesta ke Sněžce kolem chaty Dom Śląski">
+                                        <div class="card-body p-3">
+                                            <h4 class="h6 mb-1">Śnieżka</h4>
+                                            <p class="small text-secondary mb-2">Karkonosze · vrchol</p>
+                                            <a class="text-link small" href="trasy.html?trasa=%C5%9Anie%C5%BCka">
+                                                Najít v tabulce <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </article>
+                                </div>
+                                <div class="col">
+                                    <article class="card trip-card h-100 border-0">
+                                        <img src="assets/img/routes/szczeliniec-wielki.webp" class="card-img-top trip-image" loading="lazy"
+                                             alt="Pískovcový skalní útvar na Szczelinci Wielkim">
+                                        <div class="card-body p-3">
+                                            <h4 class="h6 mb-1">Szczeliniec Wielki</h4>
+                                            <p class="small text-secondary mb-2">Góry Stołowe · skalní bludiště</p>
+                                            <a class="text-link small" href="trasy.html?trasa=Szczeliniec%20Wielki">
+                                                Najít v tabulce <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                                            </a>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-soft mt-4 mb-0">
+                                <i class="bi bi-lightbulb me-2" aria-hidden="true"></i><strong>Tip na cestu:</strong>
+                                U oblíbených polských lokalit počítej s parkovným a s návštěvností. Na Morskie Oko si vyhraď dost času.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Patička -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4 align-items-start">
+                <div class="col-md-5">
+                    <a href="index.html" class="footer-brand"><i class="bi bi-compass me-2" aria-hidden="true"></i>PEAKPATH</a>
+                    <p class="mt-3 mb-0 text-footer">Inspirace na jednodenní túry, výhledy a poctivá dobrodružství za humny.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-heading">Rychlé odkazy</div>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="trasy.html">Databáze tras</a>
+                        <a href="regiony.html">Kam vyrazit</a>
+                        <a href="vybava.html">Co si sbalit</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="footer-heading">Naplánuj další výlet</div>
+                    <a class="btn btn-outline-light btn-sm mt-2" href="kontakt.html">
+                        Otevřít plánovač <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <hr class="footer-rule">
+
+            <div class="d-flex flex-column flex-md-row gap-2 justify-content-between small">
+                <span>© 2026 PeakPath · Semestrální projekt</span>
+                <span>Fotografie: Wikimedia Commons · <a href="o-projektu.html#zdroje-fotografii">autoři a licence</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Skripty -->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

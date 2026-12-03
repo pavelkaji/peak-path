@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Fotografie hor a turistických cílů v Česku, na Slovensku a v Polsku v galerii PeakPath.">
+    <meta name="theme-color" content="#153f36">
+    <title>PeakPath | Galerie</title>
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+    <!-- Bootstrap, Bootstrap Icons a vlastní styl -->
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Hlavní navigace">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                    <span class="brand-mark"><i class="bi bi-compass" aria-hidden="true"></i></span>
+                    <span>PEAK<span class="brand-accent">PATH</span></span>
+                </a>
+
+                <button class="navbar-toggler border-0" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Otevřít navigaci">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1" aria-hidden="true"></i>Domů</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="trasy.html"><i class="bi bi-signpost-split me-1" aria-hidden="true"></i>Trasy</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="regiony.html"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Regiony</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="vybava.html"><i class="bi bi-backpack me-1" aria-hidden="true"></i>Výbava</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="galerie.html">
+                                <i class="bi bi-images me-1" aria-hidden="true"></i>Galerie
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="o-projektu.html"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>O projektu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="kontakt.html"><i class="bi bi-envelope me-1" aria-hidden="true"></i>Kontakt</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumb-band">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">Domů</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Galerie</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <main id="main-content">
+
+        <!-- Úvod stránky -->
+        <section class="page-intro">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-9">
+                        <span class="eyebrow"><i class="bi bi-compass me-2" aria-hidden="true"></i>GALERIE</span>
+                        <h1 class="display-5 fw-bold mt-3 mb-3">Hory v obrazech.</h1>
+                        <p class="lead muted-lead mb-0">
+                            Dvanáct fotografií z míst, kam vedou trasy z naší databáze.
+                            Klikni na kteroukoli fotku a zobraz si ji větší.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mřížka fotografií -->
+        <section class="section-space pt-4">
+            <div class="container">
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+
+                    <div class="col">
+                        <button type="button" class="gallery-tile w-100" data-bs-toggle="modal" data-bs-target="#galleryModal"
+                                data-img="assets/img/gallery/klak-zapad-slunce.webp"
+                                data-title="Západ slunce z Kľaku"
+                                data-description="Večerní světlo nad hřebeny Lúčanské Malé Fatry. Výhled, kvůli kterému stojí za to zůstat na vrcholu déle."
+                                data-credit="Foto: Pudelek · licence CC BY-SA 4.0 · Wikimedia Commons">
+                            <img src="assets/img/gallery/klak-zapad-slunce-small.webp" loading="lazy"
+                                 alt="Západ slunce z vrcholu Kľaku nad hřebeny Malé Fatry">
+                            <span class="gallery-overlay">
+                                <strong>Západ slunce z Kľaku</strong>
+                                <small>Malá Fatra · Slovensko</small>
+                            </span>
+                            <span class="gallery-zoom"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+
+                    <div class="col">
+                        <button type="button" class="gallery-tile w-100" data-bs-toggle="modal" data-bs-target="#galleryModal"
+                                data-img="assets/img/gallery/jeseniky-inverze.webp"
+                                data-title="Inverze nad Jeseníky"
+                                data-description="Prosincová inverze, nad kterou vystupuje hřeben Hrubého Jeseníku s Pradědem."
+                                data-credit="Foto: Pudelek · licence CC BY-SA 4.0 · Wikimedia Commons">
+                            <img src="assets/img/gallery/jeseniky-inverze-small.webp" loading="lazy"
+                                 alt="Inverze nad Hrubým Jeseníkem s Pradědem v pozadí">
+                            <span class="gallery-overlay">
+                                <strong>Inverze nad Jeseníky</strong>
+                                <small>Hrubý Jeseník · Česko</small>
+                            </span>
+                            <span class="gallery-zoom"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+
+                    <div class="col">
+                        <button type="button" class="gallery-tile w-100" data-bs-toggle="modal" data-bs-target="#galleryModal"
+                                data-img="assets/img/gallery/giewont.webp"
+                                data-title="Vrchol Giewontu"
+                                data-description="Velký kříž na vrcholu Giewontu, jedné z nejznámějších hor polských Tater."
+                                data-credit="Foto: Jakub Hałun · licence CC BY-SA 4.0 · Wikimedia Commons">
+                            <img src="assets/img/gallery/giewont-small.webp" loading="lazy"
+                                 alt="Turisté na vrcholu Giewontu u velkého kříže">
+                            <span class="gallery-overlay">
+                                <strong>Vrchol Giewontu</strong>
+                                <small>Tatry · Polsko</small>
+                            </span>
+                            <span class="gallery-zoom"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+
+                    <div class="col">
+                        <button type="button" class="gallery-tile w-100" data-bs-toggle="modal" data-bs-target="#galleryModal"
+                                data-img="assets/img/gallery/pravcicka-brana.webp"
+                                data-title="Pravčická brána"
+                                data-description="Mohutný pískovcový skalní oblouk, nejznámější symbol Českého Švýcarska."
+                                data-credit="Foto: Pudelek · licence CC BY-SA 4.0 · Wikimedia Commons">
+                            <img src="assets/img/gallery/pravcicka-brana-small.webp" loading="lazy"
+                                 alt="Skalní oblouk Pravčické brány v Českém Švýcarsku">
+                            <span class="gallery-overlay">
+                                <strong>Pravčická brána</strong>
+                                <small>České Švýcarsko · Česko</small>
+                            </span>
+                            <span class="gallery-zoom"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+
+                    <div class="col">
+                        <button type="button" class="gallery-tile w-100" data-bs-toggle="modal" data-bs-target="#galleryModal"
+                                data-img="assets/img/gallery/velky-rozsutec.webp"
+                                data-title="Veľký Rozsutec"
+                                data-description="Skalnatý štít Veľkého Rozsutce nad zelenými hřebeny Malé Fatry."
+                                data-credit="Foto: Pudelek (Marcin Szala) · licence CC BY-SA 3.0 · Wikimedia Commons">
+                            <img src="assets/img/gallery/velky-rozsutec-small.webp" loading="lazy"
+                                 alt="Veľký Rozsutec nad zelenými hřebeny Malé Fatry">
+                            <span class="gallery-overlay">
+                                <strong>Veľký Rozsutec</strong>
+                                <small>Malá Fatra · Slovensko</small>
+                            </span>
+                            <span class="gallery-zoom"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+
+                    <div class="col">
+                        <button type="button" class="gallery-tile w-100" data-bs-toggle="modal" data-bs-target="#galleryModal"
+                                data-img="assets/img/gallery/babia-gora-vychod.webp"
+                                data-title="Východ slunce na Babí hoře"
+                                data-description="Turisté v ranní sněhové vánici na vrcholu Babí hory, nejvyšší hory Beskyd."
+                                data-credit="Foto: Jakub Hałun · licence CC BY-SA 4.0 · Wikimedia Commons">
+                            <img src="assets/img/gallery/babia-gora-vychod-small.webp" loading="lazy"
+                                 alt="Turisté ve sněhové vánici na Babí hoře při východu slunce">
+                            <span class="gallery-overlay">
+                                <strong>Východ slunce na Babí hoře</strong>
+                                <small>Beskid Żywiecki · Polsko</small>
+                            </span>
+                            <span class="gallery-zoom"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+
+                    <div class="col">
+                        <button type="button" class="gallery-tile w-100" data-bs-toggle="modal" data-bs-target="#galleryModal"
+                                data-img="assets/img/gallery/lysa-hora-zima.webp"
+                                data-title="Zimní cesta na Lysou horu"
+                                data-description="Zasněžené smrky a turisté na cestě k nejvyššímu vrcholu Moravskoslezských Beskyd."
+                                data-credit="Foto: Tadeáš Bednarz · licence CC BY-SA 4.0 · Wikimedia Commons">
+                            <img src="assets/img/gallery/lysa-hora-zima-small.webp" loading="lazy"
+                                 alt="Turisté na zasněžené cestě na Lysou horu">
+                            <span class="gallery-overlay">
+                                <strong>Zimní cesta na Lysou horu</strong>
+                                <small>Beskydy · Česko</small>
+                            </span>
+                            <span class="gallery-zoom"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+
+                    <div class="col">
+                        <button type="button" class="gallery-tile w-100" data-bs-toggle="modal" data-bs-target="#galleryModal"
+                                data-img="assets/img/gallery/strbske-pleso.webp"
+                                data-title="Štrbské pleso"
+                                data-description="Klidná hladina plesa, ve které se zrcadlí štíty Vysokých Tater."
+                                data-credit="Foto: Ingo Mehling · licence CC BY-SA 4.0 · Wikimedia Commons">
+                            <img src="assets/img/gallery/strbske-pleso-small.webp" loading="lazy"
+                                 alt="Štrbské pleso a odraz štítů Vysokých Tater">
+                            <span class="gallery-overlay">
+                                <strong>Štrbské pleso</strong>
+                                <small>Vysoké Tatry · Slovensko</small>
+                            </span>
+                            <span class="gallery-zoom"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+
+                    <div class="col">
+                        <button type="button" class="gallery-tile w-100" data-bs-toggle="modal" data-bs-target="#galleryModal"
+                                data-img="assets/img/gallery/polana-kondratowa.webp"
+                                data-title="Polana Kondratowa"
+                                data-description="Rozkvetlá horská louka v polských Tatrách, kudy vede jedna z cest směrem ke Giewontu."
+                                data-credit="Foto: Jakub Hałun · licence CC BY-SA 4.0 · Wikimedia Commons">
+                            <img src="assets/img/gallery/polana-kondratowa-small.webp" loading="lazy"
+                                 alt="Kvetoucí Polana Kondratowa v polských Tatrách">
+                            <span class="gallery-overlay">
+                                <strong>Polana Kondratowa</strong>
+                                <small>Tatry · Polsko</small>
+                            </span>
+                            <span class="gallery-zoom"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+
+                    <div class="col">
+                        <button type="button" class="gallery-tile w-100" data-bs-toggle="modal" data-bs-target="#galleryModal"
+                                data-img="assets/img/gallery/snezka-zima.webp"
+                                data-title="Sněžka v zimě"
+                                data-description="Nejvyšší hora Česka při pohledu od Poledního kamene (Słonecznik) na polské straně Krkonoš."
+                                data-credit="Foto: Pudelek · licence CC BY-SA 4.0 · Wikimedia Commons">
+                            <img src="assets/img/gallery/snezka-zima-small.webp" loading="lazy"
+                                 alt="Zimní Sněžka při pohledu od Poledního kamene">
+                            <span class="gallery-overlay">
+                                <strong>Sněžka v zimě</strong>
+                                <small>Krkonoše · Česko a Polsko</small>
+                            </span>
+                            <span class="gallery-zoom"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+
+                    <div class="col">
+                        <button type="button" class="gallery-tile w-100" data-bs-toggle="modal" data-bs-target="#galleryModal"
+                                data-img="assets/img/gallery/czarny-staw-rysy.webp"
+                                data-title="Pohled z cesty na Rysy"
+                                data-description="Zamrzlé Morskie Oko a Czarny Staw pod Rysami hluboko pod stezkou."
+                                data-credit="Foto: kallerna · licence CC BY-SA 4.0 · Wikimedia Commons">
+                            <img src="assets/img/gallery/czarny-staw-rysy-small.webp" loading="lazy"
+                                 alt="Zamrzlé Morskie Oko a Czarny Staw z cesty na Rysy">
+                            <span class="gallery-overlay">
+                                <strong>Pohled z cesty na Rysy</strong>
+                                <small>Tatry · Polsko</small>
+                            </span>
+                            <span class="gallery-zoom"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+
+                    <div class="col">
+                        <button type="button" class="gallery-tile w-100" data-bs-toggle="modal" data-bs-target="#galleryModal"
+                                data-img="assets/img/gallery/szczeliniec-vyhled.webp"
+                                data-title="Západ slunce na Szczelinci"
+                                data-description="Výhled ze skalního města na Szczelinci Wielkim do širokého okolí Gór Stołowych."
+                                data-credit="Foto: Lukasz Szmigiel · licence CC0 · Wikimedia Commons (původně Unsplash)">
+                            <img src="assets/img/gallery/szczeliniec-vyhled-small.webp" loading="lazy"
+                                 alt="Západ slunce z vyhlídky na Szczelinci Wielkim">
+                            <span class="gallery-overlay">
+                                <strong>Západ slunce na Szczelinci</strong>
+                                <small>Góry Stołowe · Polsko</small>
+                            </span>
+                            <span class="gallery-zoom"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i></span>
+                        </button>
+                    </div>
+                </div>
+
+                <p class="text-secondary small mt-4 mb-0">
+                    <i class="bi bi-camera me-2" aria-hidden="true"></i>Fotografie pocházejí z Wikimedia Commons a jsou použity podle
+                    svých licencí (CC BY, CC BY-SA, CC0). Autoři jsou uvedeni v náhledu fotky a na stránce
+                    <a href="o-projektu.html#zdroje-fotografii">O projektu</a>.
+                </p>
+            </div>
+        </section>
+
+        <!-- Modal: zvětšená fotografie (obsah doplní js/main.js) -->
+        <div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-4" id="galleryModalTitle">Náhled fotografie</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavřít"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img id="galleryModalImage" src="assets/img/gallery/klak-zapad-slunce.webp" class="gallery-modal-image rounded-3" loading="lazy"
+                             alt="Zvětšená fotografie z galerie">
+                        <p class="mt-3 mb-1" id="galleryModalDescription">Popis fotografie.</p>
+                        <p class="small text-secondary mb-0" id="galleryModalCredit">Foto: Wikimedia Commons</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Zavřít</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Patička -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4 align-items-start">
+                <div class="col-md-5">
+                    <a href="index.html" class="footer-brand"><i class="bi bi-compass me-2" aria-hidden="true"></i>PEAKPATH</a>
+                    <p class="mt-3 mb-0 text-footer">Inspirace na jednodenní túry, výhledy a poctivá dobrodružství za humny.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-heading">Rychlé odkazy</div>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="trasy.html">Databáze tras</a>
+                        <a href="regiony.html">Kam vyrazit</a>
+                        <a href="vybava.html">Co si sbalit</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="footer-heading">Naplánuj další výlet</div>
+                    <a class="btn btn-outline-light btn-sm mt-2" href="kontakt.html">
+                        Otevřít plánovač <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <hr class="footer-rule">
+
+            <div class="d-flex flex-column flex-md-row gap-2 justify-content-between small">
+                <span>© 2026 PeakPath · Semestrální projekt</span>
+                <span>Fotografie: Wikimedia Commons · <a href="o-projektu.html#zdroje-fotografii">autoři a licence</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Skripty -->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

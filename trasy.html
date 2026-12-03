@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Přehled 50 turistických tras s vyhledáváním, řazením a stránkováním.">
+    <meta name="theme-color" content="#153f36">
+    <title>PeakPath | Trasy</title>
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+    <!-- Bootstrap, Bootstrap Icons, DataTables a vlastní styl -->
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="vendor/datatables/css/dataTables.bootstrap5.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Hlavní navigace">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                    <span class="brand-mark"><i class="bi bi-compass" aria-hidden="true"></i></span>
+                    <span>PEAK<span class="brand-accent">PATH</span></span>
+                </a>
+
+                <button class="navbar-toggler border-0" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Otevřít navigaci">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html"><i class="bi bi-house-door me-1" aria-hidden="true"></i>Domů</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="trasy.html">
+                                <i class="bi bi-signpost-split me-1" aria-hidden="true"></i>Trasy
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="regiony.html"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Regiony</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="vybava.html"><i class="bi bi-backpack me-1" aria-hidden="true"></i>Výbava</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="galerie.html"><i class="bi bi-images me-1" aria-hidden="true"></i>Galerie</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="o-projektu.html"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>O projektu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="kontakt.html"><i class="bi bi-envelope me-1" aria-hidden="true"></i>Kontakt</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumb-band">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                    <li class="breadcrumb-item"><a href="index.html">Domů</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Trasy</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <main id="main-content">
+
+        <!-- Úvod stránky -->
+        <section class="page-intro">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-9">
+                        <span class="eyebrow"><i class="bi bi-compass me-2" aria-hidden="true"></i>PRŮVODCE TRASAMI</span>
+                        <h1 class="display-5 fw-bold mt-3 mb-3">Najdi si svou příští trasu.</h1>
+                        <p class="lead muted-lead mb-0">
+                            50 zajímavých cílů ze tří zemí. Seřaď je podle délky nebo převýšení,
+                            vyhledej místo a vyber si podle náročnosti.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-space pt-4">
+            <div class="container">
+
+                <!-- Krátké shrnutí -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="mini-summary">
+                            <i class="bi bi-map" aria-hidden="true"></i>
+                            <span><strong>50 tras</strong> z různých pohoří</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mini-summary">
+                            <i class="bi bi-filter-circle" aria-hidden="true"></i>
+                            <span><strong>Hledání</strong> podle názvu i regionu</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="mini-summary">
+                            <i class="bi bi-arrow-down-up" aria-hidden="true"></i>
+                            <span><strong>Řazení</strong> podle kilometrů a výšky</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DataTable s trasami -->
+                <div class="card table-panel border-0">
+                    <div class="card-body p-3 p-lg-4">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                            <h2 class="h4 mb-0">Databáze turistických tras</h2>
+                            <span class="badge rounded-pill text-bg-light border">Česko · Slovensko · Polsko</span>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table id="routesTable" class="table table-hover table-striped align-middle w-100 mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th scope="col">Trasa / cíl</th>
+                                        <th scope="col">Země</th>
+                                        <th scope="col">Region</th>
+                                        <th scope="col">Délka</th>
+                                        <th scope="col">Převýšení</th>
+                                        <th scope="col">Čas</th>
+                                        <th scope="col">Náročnost</th>
+                                        <th scope="col">Charakter</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td class="fw-semibold">Lysá hora</td>
+                                    <td>Česko</td>
+                                    <td>Moravskoslezské Beskydy</td>
+                                    <td data-order="15.0">15,0 km</td>
+                                    <td data-order="850">850 m</td>
+                                    <td data-order="5.5">5,5 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Výhledy</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Radhošť přes Pustevny</td>
+                                    <td>Česko</td>
+                                    <td>Beskydy</td>
+                                    <td data-order="8.0">8,0 km</td>
+                                    <td data-order="320">320 m</td>
+                                    <td data-order="3.0">3,0 h</td>
+                                    <td data-order="1"><span class="badge text-bg-success">Lehká</span></td>
+                                    <td>Hřeben</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Velký Javorník</td>
+                                    <td>Česko</td>
+                                    <td>Beskydy</td>
+                                    <td data-order="9.0">9,0 km</td>
+                                    <td data-order="540">540 m</td>
+                                    <td data-order="3.5">3,5 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Výhledy</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Smrk</td>
+                                    <td>Česko</td>
+                                    <td>Beskydy</td>
+                                    <td data-order="12.0">12,0 km</td>
+                                    <td data-order="750">750 m</td>
+                                    <td data-order="5.0">5,0 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Lesy</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Travný</td>
+                                    <td>Česko</td>
+                                    <td>Beskydy</td>
+                                    <td data-order="13.0">13,0 km</td>
+                                    <td data-order="790">790 m</td>
+                                    <td data-order="5.0">5,0 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Lesy</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Praděd z Ovčárny</td>
+                                    <td>Česko</td>
+                                    <td>Hrubý Jeseník</td>
+                                    <td data-order="7.0">7,0 km</td>
+                                    <td data-order="250">250 m</td>
+                                    <td data-order="2.5">2,5 h</td>
+                                    <td data-order="1"><span class="badge text-bg-success">Lehká</span></td>
+                                    <td>Vrchol</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Šerák a Keprník</td>
+                                    <td>Česko</td>
+                                    <td>Hrubý Jeseník</td>
+                                    <td data-order="13.0">13,0 km</td>
+                                    <td data-order="650">650 m</td>
+                                    <td data-order="4.5">4,5 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Hřeben</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Rešovské vodopády</td>
+                                    <td>Česko</td>
+                                    <td>Nízký Jeseník</td>
+                                    <td data-order="6.0">6,0 km</td>
+                                    <td data-order="180">180 m</td>
+                                    <td data-order="2.0">2,0 h</td>
+                                    <td data-order="1"><span class="badge text-bg-success">Lehká</span></td>
+                                    <td>Vodopády</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Bílá Opava</td>
+                                    <td>Česko</td>
+                                    <td>Hrubý Jeseník</td>
+                                    <td data-order="10.0">10,0 km</td>
+                                    <td data-order="610">610 m</td>
+                                    <td data-order="4.0">4,0 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Vodopády</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Sněžka přes Obří důl</td>
+                                    <td>Česko</td>
+                                    <td>Krkonoše</td>
+                                    <td data-order="14.0">14,0 km</td>
+                                    <td data-order="860">860 m</td>
+                                    <td data-order="5.5">5,5 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Vrchol</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Labský důl</td>
+                                    <td>Česko</td>
+                                    <td>Krkonoše</td>
+                                    <td data-order="12.0">12,0 km</td>
+                                    <td data-order="490">490 m</td>
+                                    <td data-order="4.0">4,0 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Údolí</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Ještěd</td>
+                                    <td>Česko</td>
+                                    <td>Ještědský hřbet</td>
+                                    <td data-order="9.0">9,0 km</td>
+                                    <td data-order="540">540 m</td>
+                                    <td data-order="3.5">3,5 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Výhledy</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Klínovec</td>
+                                    <td>Česko</td>
+                                    <td>Krušné hory</td>
+                                    <td data-order="10.0">10,0 km</td>
+                                    <td data-order="410">410 m</td>
+                                    <td data-order="3.5">3,5 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Vrchol</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Milešovka</td>
+                                    <td>Česko</td>
+                                    <td>České středohoří</td>
+                                    <td data-order="8.0">8,0 km</td>
+                                    <td data-order="490">490 m</td>
+                                    <td data-order="3.0">3,0 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Výhledy</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Pravčická brána</td>
+                                    <td>Česko</td>
+                                    <td>České Švýcarsko</td>
+                                    <td data-order="10.0">10,0 km</td>
+                                    <td data-order="390">390 m</td>
+                                    <td data-order="3.5">3,5 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Skály</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Prachovské skály</td>
+                                    <td>Česko</td>
+                                    <td>Český ráj</td>
+                                    <td data-order="6.0">6,0 km</td>
+                                    <td data-order="230">230 m</td>
+                                    <td data-order="2.5">2,5 h</td>
+                                    <td data-order="1"><span class="badge text-bg-success">Lehká</span></td>
+                                    <td>Skály</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Pálava – Děvín</td>
+                                    <td>Česko</td>
+                                    <td>Pálava</td>
+                                    <td data-order="8.0">8,0 km</td>
+                                    <td data-order="330">330 m</td>
+                                    <td data-order="3.0">3,0 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Výhledy</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Boubínský prales</td>
+                                    <td>Česko</td>
+                                    <td>Šumava</td>
+                                    <td data-order="9.0">9,0 km</td>
+                                    <td data-order="350">350 m</td>
+                                    <td data-order="3.0">3,0 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Lesy</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Súľovské skaly</td>
+                                    <td>Slovensko</td>
+                                    <td>Súľovské vrchy</td>
+                                    <td data-order="10.0">10,0 km</td>
+                                    <td data-order="520">520 m</td>
+                                    <td data-order="4.0">4,0 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Skály</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Kľak</td>
+                                    <td>Slovensko</td>
+                                    <td>Malá Fatra</td>
+                                    <td data-order="11.0">11,0 km</td>
+                                    <td data-order="750">750 m</td>
+                                    <td data-order="4.5">4,5 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Vrchol</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Strážov</td>
+                                    <td>Slovensko</td>
+                                    <td>Strážovské vrchy</td>
+                                    <td data-order="12.0">12,0 km</td>
+                                    <td data-order="710">710 m</td>
+                                    <td data-order="5.0">5,0 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Výhledy</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Vápeč</td>
+                                    <td>Slovensko</td>
+                                    <td>Strážovské vrchy</td>
+                                    <td data-order="7.0">7,0 km</td>
+                                    <td data-order="470">470 m</td>
+                                    <td data-order="3.0">3,0 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Výhledy</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Veľký Rozsutec</td>
+                                    <td>Slovensko</td>
+                                    <td>Malá Fatra</td>
+                                    <td data-order="13.0">13,0 km</td>
+                                    <td data-order="960">960 m</td>
+                                    <td data-order="6.0">6,0 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Skály</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Malý Rozsutec</td>
+                                    <td>Slovensko</td>
+                                    <td>Malá Fatra</td>
+                                    <td data-order="10.0">10,0 km</td>
+                                    <td data-order="660">660 m</td>
+                                    <td data-order="4.5">4,5 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Skály</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Jánošíkove diery</td>
+                                    <td>Slovensko</td>
+                                    <td>Malá Fatra</td>
+                                    <td data-order="8.0">8,0 km</td>
+                                    <td data-order="350">350 m</td>
+                                    <td data-order="3.5">3,5 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Soutěsky</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Chleb</td>
+                                    <td>Slovensko</td>
+                                    <td>Malá Fatra</td>
+                                    <td data-order="13.0">13,0 km</td>
+                                    <td data-order="800">800 m</td>
+                                    <td data-order="5.0">5,0 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Hřeben</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Kriváň</td>
+                                    <td>Slovensko</td>
+                                    <td>Vysoké Tatry</td>
+                                    <td data-order="17.0">17,0 km</td>
+                                    <td data-order="1300">1300 m</td>
+                                    <td data-order="8.0">8,0 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Vrchol</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Rysy ze Štrbského plesa</td>
+                                    <td>Slovensko</td>
+                                    <td>Vysoké Tatry</td>
+                                    <td data-order="19.0">19,0 km</td>
+                                    <td data-order="1250">1250 m</td>
+                                    <td data-order="8.0">8,0 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Vrchol</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Popradské pleso</td>
+                                    <td>Slovensko</td>
+                                    <td>Vysoké Tatry</td>
+                                    <td data-order="10.0">10,0 km</td>
+                                    <td data-order="270">270 m</td>
+                                    <td data-order="3.0">3,0 h</td>
+                                    <td data-order="1"><span class="badge text-bg-success">Lehká</span></td>
+                                    <td>Jezero</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Zelené pleso</td>
+                                    <td>Slovensko</td>
+                                    <td>Vysoké Tatry</td>
+                                    <td data-order="16.0">16,0 km</td>
+                                    <td data-order="670">670 m</td>
+                                    <td data-order="5.5">5,5 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Jezero</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Skalnaté pleso</td>
+                                    <td>Slovensko</td>
+                                    <td>Vysoké Tatry</td>
+                                    <td data-order="12.0">12,0 km</td>
+                                    <td data-order="780">780 m</td>
+                                    <td data-order="5.0">5,0 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Jezero</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Sitno</td>
+                                    <td>Slovensko</td>
+                                    <td>Štiavnické vrchy</td>
+                                    <td data-order="9.0">9,0 km</td>
+                                    <td data-order="420">420 m</td>
+                                    <td data-order="3.5">3,5 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Výhledy</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Zobor</td>
+                                    <td>Slovensko</td>
+                                    <td>Tribeč</td>
+                                    <td data-order="8.0">8,0 km</td>
+                                    <td data-order="400">400 m</td>
+                                    <td data-order="3.0">3,0 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Vrchol</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Veľký Choč</td>
+                                    <td>Slovensko</td>
+                                    <td>Chočské vrchy</td>
+                                    <td data-order="11.0">11,0 km</td>
+                                    <td data-order="950">950 m</td>
+                                    <td data-order="5.5">5,5 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Výhledy</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Morskie Oko</td>
+                                    <td>Polsko</td>
+                                    <td>Tatry</td>
+                                    <td data-order="17.0">17,0 km</td>
+                                    <td data-order="430">430 m</td>
+                                    <td data-order="5.0">5,0 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Jezero</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Czarny Staw pod Rysami</td>
+                                    <td>Polsko</td>
+                                    <td>Tatry</td>
+                                    <td data-order="20.0">20,0 km</td>
+                                    <td data-order="660">660 m</td>
+                                    <td data-order="6.5">6,5 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Jezero</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Kasprowy Wierch</td>
+                                    <td>Polsko</td>
+                                    <td>Tatry</td>
+                                    <td data-order="13.0">13,0 km</td>
+                                    <td data-order="1000">1000 m</td>
+                                    <td data-order="6.0">6,0 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Vrchol</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Giewont</td>
+                                    <td>Polsko</td>
+                                    <td>Tatry</td>
+                                    <td data-order="11.0">11,0 km</td>
+                                    <td data-order="970">970 m</td>
+                                    <td data-order="6.0">6,0 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Vrchol</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Dolina Kościeliska</td>
+                                    <td>Polsko</td>
+                                    <td>Tatry</td>
+                                    <td data-order="13.0">13,0 km</td>
+                                    <td data-order="310">310 m</td>
+                                    <td data-order="4.0">4,0 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Údolí</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Dolina Chochołowska</td>
+                                    <td>Polsko</td>
+                                    <td>Tatry</td>
+                                    <td data-order="15.0">15,0 km</td>
+                                    <td data-order="340">340 m</td>
+                                    <td data-order="4.5">4,5 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Údolí</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Rusinowa Polana</td>
+                                    <td>Polsko</td>
+                                    <td>Tatry</td>
+                                    <td data-order="8.0">8,0 km</td>
+                                    <td data-order="300">300 m</td>
+                                    <td data-order="3.0">3,0 h</td>
+                                    <td data-order="1"><span class="badge text-bg-success">Lehká</span></td>
+                                    <td>Výhledy</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Babia Góra</td>
+                                    <td>Polsko</td>
+                                    <td>Beskid Żywiecki</td>
+                                    <td data-order="13.0">13,0 km</td>
+                                    <td data-order="820">820 m</td>
+                                    <td data-order="5.5">5,5 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Hřeben</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Pilsko</td>
+                                    <td>Polsko</td>
+                                    <td>Beskid Żywiecki</td>
+                                    <td data-order="12.0">12,0 km</td>
+                                    <td data-order="730">730 m</td>
+                                    <td data-order="5.0">5,0 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Hřeben</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Skrzyczne</td>
+                                    <td>Polsko</td>
+                                    <td>Beskid Śląski</td>
+                                    <td data-order="10.0">10,0 km</td>
+                                    <td data-order="680">680 m</td>
+                                    <td data-order="4.0">4,0 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Výhledy</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Czantoria Wielka</td>
+                                    <td>Polsko</td>
+                                    <td>Beskid Śląski</td>
+                                    <td data-order="9.0">9,0 km</td>
+                                    <td data-order="510">510 m</td>
+                                    <td data-order="3.5">3,5 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Hřeben</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Śnieżka z Karpacze</td>
+                                    <td>Polsko</td>
+                                    <td>Karkonosze</td>
+                                    <td data-order="14.0">14,0 km</td>
+                                    <td data-order="870">870 m</td>
+                                    <td data-order="5.5">5,5 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Vrchol</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Szrenica</td>
+                                    <td>Polsko</td>
+                                    <td>Karkonosze</td>
+                                    <td data-order="11.0">11,0 km</td>
+                                    <td data-order="660">660 m</td>
+                                    <td data-order="4.5">4,5 h</td>
+                                    <td data-order="2"><span class="badge text-bg-warning">Střední</span></td>
+                                    <td>Skály</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Śnieżne Kotły</td>
+                                    <td>Polsko</td>
+                                    <td>Karkonosze</td>
+                                    <td data-order="16.0">16,0 km</td>
+                                    <td data-order="780">780 m</td>
+                                    <td data-order="6.0">6,0 h</td>
+                                    <td data-order="3"><span class="badge text-bg-danger">Těžká</span></td>
+                                    <td>Skály</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Szczeliniec Wielki</td>
+                                    <td>Polsko</td>
+                                    <td>Góry Stołowe</td>
+                                    <td data-order="7.0">7,0 km</td>
+                                    <td data-order="250">250 m</td>
+                                    <td data-order="2.5">2,5 h</td>
+                                    <td data-order="1"><span class="badge text-bg-success">Lehká</span></td>
+                                    <td>Skály</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-semibold">Błędne Skały</td>
+                                    <td>Polsko</td>
+                                    <td>Góry Stołowe</td>
+                                    <td data-order="6.0">6,0 km</td>
+                                    <td data-order="160">160 m</td>
+                                    <td data-order="2.0">2,0 h</td>
+                                    <td data-order="1"><span class="badge text-bg-success">Lehká</span></td>
+                                    <td>Skály</td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-light border mt-4" role="note">
+                    <i class="bi bi-info-circle me-2" aria-hidden="true"></i><strong>Pozor:</strong>
+                    Uvedené údaje jsou orientační příklady jednodenních variant, ne přesné navigační podklady.
+                    Délka a převýšení závisí na nástupu a zvolené cestě. Před výletem vždy zkontroluj trasu,
+                    počasí a sezónní uzavírky.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Patička -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4 align-items-start">
+                <div class="col-md-5">
+                    <a href="index.html" class="footer-brand"><i class="bi bi-compass me-2" aria-hidden="true"></i>PEAKPATH</a>
+                    <p class="mt-3 mb-0 text-footer">Inspirace na jednodenní túry, výhledy a poctivá dobrodružství za humny.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-heading">Rychlé odkazy</div>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="trasy.html">Databáze tras</a>
+                        <a href="regiony.html">Kam vyrazit</a>
+                        <a href="vybava.html">Co si sbalit</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="footer-heading">Naplánuj další výlet</div>
+                    <a class="btn btn-outline-light btn-sm mt-2" href="kontakt.html">
+                        Otevřít plánovač <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <hr class="footer-rule">
+
+            <div class="d-flex flex-column flex-md-row gap-2 justify-content-between small">
+                <span>© 2026 PeakPath · Semestrální projekt</span>
+                <span>Fotografie: Wikimedia Commons · <a href="o-projektu.html#zdroje-fotografii">autoři a licence</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Skripty: Bootstrap, potom jQuery a DataTables, nakonec naše inicializace tabulky -->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="vendor/jquery/jquery-3.7.1.js"></script>
+    <script src="vendor/datatables/js/dataTables.js"></script>
+    <script src="vendor/datatables/js/dataTables.bootstrap5.js"></script>
+    <script src="js/datatable.js"></script>
+</body>
+</html>

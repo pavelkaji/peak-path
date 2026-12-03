@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PeakPath: tipy na jednodenní horské výlety v Česku, na Slovensku a v Polsku.">
+    <meta name="theme-color" content="#153f36">
+    <title>PeakPath | Domů</title>
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+    <!-- Bootstrap, Bootstrap Icons a vlastní styl -->
+    <link rel="stylesheet" href="vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Hlavní navigace">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                    <span class="brand-mark"><i class="bi bi-compass" aria-hidden="true"></i></span>
+                    <span>PEAK<span class="brand-accent">PATH</span></span>
+                </a>
+
+                <button class="navbar-toggler border-0" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Otevřít navigaci">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html">
+                                <i class="bi bi-house-door me-1" aria-hidden="true"></i>Domů
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="trasy.html"><i class="bi bi-signpost-split me-1" aria-hidden="true"></i>Trasy</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="regiony.html"><i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Regiony</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="vybava.html"><i class="bi bi-backpack me-1" aria-hidden="true"></i>Výbava</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="galerie.html"><i class="bi bi-images me-1" aria-hidden="true"></i>Galerie</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="o-projektu.html"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>O projektu</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="kontakt.html"><i class="bi bi-envelope me-1" aria-hidden="true"></i>Kontakt</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+
+        <!-- Carousel -->
+        <section class="hero" aria-label="Hlavní inspirace">
+            <div id="mainCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+                <!-- Indikátory snímků -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Snímek 1"></button>
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1" aria-label="Snímek 2"></button>
+                    <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2" aria-label="Snímek 3"></button>
+                </div>
+
+                <div class="carousel-inner">
+
+                    <!-- Snímek 1 -->
+                    <div class="carousel-item active" data-bs-interval="6500">
+                        <img src="assets/img/carousel/tatry-panorama.webp" class="d-block w-100 hero-image hero-image-right"
+                             alt="Belianske Tatry na podzim, v popředí horské louky u Osturně">
+                        <div class="hero-shade"></div>
+                        <div class="container hero-container">
+                            <div class="hero-copy">
+                                <span class="hero-overline"><i class="bi bi-compass me-2" aria-hidden="true"></i>Místa, na která se nezapomíná</span>
+                                <h1 class="hero-title">Objev své další<br>dobrodružství</h1>
+                                <p class="hero-text">Výlety s výhledy, krásné hřebeny a nové zážitky. Česko, Slovensko i Polsko čekají.</p>
+                                <a class="btn btn-accent btn-lg" href="trasy.html">
+                                    Prozkoumat trasy<i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Snímek 2 -->
+                    <div class="carousel-item" data-bs-interval="6500">
+                        <img src="assets/img/carousel/sulovske-skaly-vychod.webp" class="d-block w-100 hero-image"
+                             alt="Východ slunce nad skalními věžemi Súľovských skal">
+                        <div class="hero-shade"></div>
+                        <div class="container hero-container">
+                            <div class="hero-copy">
+                                <span class="hero-overline"><i class="bi bi-compass me-2" aria-hidden="true"></i>Skály, hřebeny a vrcholy</span>
+                                <h2 class="hero-title">Od pohodových tras<br>po horské výzvy</h2>
+                                <p class="hero-text">Od skalních bran až po tatranské štíty. Vyber si místo, které tě vytáhne ven.</p>
+                                <a class="btn btn-accent btn-lg" href="regiony.html">
+                                    Vybrat region<i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Snímek 3 -->
+                    <div class="carousel-item" data-bs-interval="6500">
+                        <img src="assets/img/carousel/babia-gora-turista.webp" class="d-block w-100 hero-image hero-image-right"
+                             alt="Turista na zasněžené stezce pod vrcholem Babí hory při východu slunce">
+                        <div class="hero-shade"></div>
+                        <div class="container hero-container">
+                            <div class="hero-copy">
+                                <span class="hero-overline"><i class="bi bi-compass me-2" aria-hidden="true"></i>Připraven vyrazit?</span>
+                                <h2 class="hero-title">Dobrá příprava.<br>Lepší zážitek.</h2>
+                                <p class="hero-text">Počasí, správné boty a pár věcí v batohu udělají větší rozdíl, než se zdá.</p>
+                                <a class="btn btn-accent btn-lg" href="vybava.html">
+                                    Co si vzít s sebou<i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Šipky předchozí / další -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev" aria-label="Předchozí snímek">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next" aria-label="Další snímek">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Úvod a kategorie -->
+        <section class="section-space">
+            <div class="container">
+                <div class="row align-items-end gy-3 mb-5">
+                    <div class="col-lg-8">
+                        <span class="eyebrow">VENKU JE TO NEJLEPŠÍ</span>
+                        <h2 class="section-title mt-3">Výlety, které stojí za to.</h2>
+                        <p class="section-intro mb-0">
+                            Nemusíš jezdit na druhý konec světa. Na jednom místě najdeš inspiraci pro hřebenovky,
+                            skalní stezky a jednodenní túry v Česku, na Slovensku a v Polsku.
+                        </p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <a class="text-link" href="o-projektu.html">Více o PeakPath <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+                    <div class="col">
+                        <article class="card h-100 feature-card border-0">
+                            <div class="card-body p-4 p-xl-5">
+                                <span class="feature-icon"><i class="bi bi-binoculars" aria-hidden="true"></i></span>
+                                <h3 class="h4 mt-4">Nejlepší výhledy</h3>
+                                <p class="text-secondary">Když si chceš na vrcholu sednout a jen se dívat do dálky.</p>
+                                <a class="text-link stretched-link" href="trasy.html">
+                                    Trasy s výhledy<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card h-100 feature-card border-0">
+                            <div class="card-body p-4 p-xl-5">
+                                <span class="feature-icon"><i class="bi bi-activity" aria-hidden="true"></i></span>
+                                <h3 class="h4 mt-4">Horské výzvy</h3>
+                                <p class="text-secondary">Více převýšení, svižnější tempo a pocit, že sis výstup zasloužil.</p>
+                                <a class="text-link stretched-link" href="trasy.html">
+                                    Vybrat náročnost<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="col">
+                        <article class="card h-100 feature-card border-0">
+                            <div class="card-body p-4 p-xl-5">
+                                <span class="feature-icon"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
+                                <h3 class="h4 mt-4">Víkendové jednodenní výlety</h3>
+                                <p class="text-secondary">Ráno vyrazit, večer doma. Krásná místa i bez dlouhé dovolené.</p>
+                                <a class="text-link stretched-link" href="regiony.html">
+                                    Prohlédnout regiony<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Doporučené trasy -->
+        <section class="section-space surface-soft" id="doporucene-trasy">
+            <div class="container">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5">
+                    <div>
+                        <span class="eyebrow">KAM VYRAZIT</span>
+                        <h2 class="section-title mt-3 mb-2">Naše tipy na další výlet</h2>
+                        <p class="text-secondary mb-0">Čtyři různá místa. Jeden společný důvod: vyrazit ven.</p>
+                    </div>
+                    <a class="btn btn-dark" href="trasy.html">Zobrazit všech 50 tras <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+                </div>
+
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+
+                    <!-- Karta: Súľovské skaly -->
+                    <div class="col">
+                        <article class="card trip-card h-100 border-0">
+                            <img src="assets/img/routes/sulovske-skaly.webp" class="card-img-top trip-image" loading="lazy"
+                                 alt="Výhled ze Súľovského hradu na podzimní skalní věže">
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="d-flex justify-content-between gap-2 align-items-start">
+                                    <span class="small text-uppercase fw-bold tracking">
+                                        <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Slovensko
+                                    </span>
+                                    <span class="badge text-bg-warning">Střední</span>
+                                </div>
+                                <h3 class="h4 mt-3">Súľovské skaly</h3>
+                                <p class="small text-secondary"><i class="bi bi-signpost me-1" aria-hidden="true"></i>Orientačně 10 km · 4 h</p>
+                                <p class="text-secondary flex-grow-1">Skalní věže, lesní stezky a výhledy, které tě přinutí zastavit.</p>
+                                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#sulovModal">
+                                    Detail trasy <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Karta: Kľak -->
+                    <div class="col">
+                        <article class="card trip-card h-100 border-0">
+                            <img src="assets/img/routes/klak.webp" class="card-img-top trip-image" loading="lazy"
+                                 alt="Skalnatý vrchol Kľaku s křížem v Lúčanské Malé Fatře">
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="d-flex justify-content-between gap-2 align-items-start">
+                                    <span class="small text-uppercase fw-bold tracking">
+                                        <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Slovensko
+                                    </span>
+                                    <span class="badge text-bg-danger">Těžká</span>
+                                </div>
+                                <h3 class="h4 mt-3">Kľak</h3>
+                                <p class="small text-secondary"><i class="bi bi-signpost me-1" aria-hidden="true"></i>Orientačně 11 km · 4,5 h</p>
+                                <p class="text-secondary flex-grow-1">Výrazný vrchol a otevřený výhled na okolní pohoří.</p>
+                                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#klakModal">
+                                    Detail trasy <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Karta: Praděd -->
+                    <div class="col">
+                        <article class="card trip-card h-100 border-0">
+                            <img src="assets/img/routes/praded.webp" class="card-img-top trip-image" loading="lazy"
+                                 alt="Vrcholové partie Pradědu od rozcestí Nad Ovčárnou">
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="d-flex justify-content-between gap-2 align-items-start">
+                                    <span class="small text-uppercase fw-bold tracking">
+                                        <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Česko
+                                    </span>
+                                    <span class="badge text-bg-success">Lehká</span>
+                                </div>
+                                <h3 class="h4 mt-3">Praděd</h3>
+                                <p class="small text-secondary"><i class="bi bi-signpost me-1" aria-hidden="true"></i>Orientačně 7 km · 2,5 h</p>
+                                <p class="text-secondary flex-grow-1">Jesenická klasika s vrcholovým panoramatem a pohodlnou variantou výstupu.</p>
+                                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#pradedModal">
+                                    Detail trasy <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Karta: Morskie Oko -->
+                    <div class="col">
+                        <article class="card trip-card h-100 border-0">
+                            <img src="assets/img/routes/morskie-oko.webp" class="card-img-top trip-image" loading="lazy"
+                                 alt="Ranní odraz tatranských štítů na hladině Morskiego Oka">
+                            <div class="card-body d-flex flex-column p-4">
+                                <div class="d-flex justify-content-between gap-2 align-items-start">
+                                    <span class="small text-uppercase fw-bold tracking">
+                                        <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>Polsko
+                                    </span>
+                                    <span class="badge text-bg-warning">Střední</span>
+                                </div>
+                                <h3 class="h4 mt-3">Morskie Oko</h3>
+                                <p class="small text-secondary"><i class="bi bi-signpost me-1" aria-hidden="true"></i>Orientačně 17 km · 5 h</p>
+                                <p class="text-secondary flex-grow-1">Tatranské jezero uprostřed vysokých štítů jako z pohlednice.</p>
+                                <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" data-bs-target="#morskieOkoModal">
+                                    Detail trasy <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <p class="small text-secondary mt-4 mb-0">
+                    <i class="bi bi-info-circle me-1" aria-hidden="true"></i>Délky a časy jsou orientační. Konkrétní variantu a podmínky si ověř před odchodem.
+                </p>
+            </div>
+        </section>
+
+        <!-- Čísla projektu -->
+        <section class="stats-band">
+            <div class="container">
+                <div class="row row-cols-2 row-cols-md-4 g-4 text-center">
+                    <div class="col">
+                        <strong>50</strong>
+                        <span>nápadů na trasy</span>
+                    </div>
+                    <div class="col">
+                        <strong>3</strong>
+                        <span>země na dosah</span>
+                    </div>
+                    <div class="col">
+                        <strong>1</strong>
+                        <span>batoh na cestu</span>
+                    </div>
+                    <div class="col">
+                        <strong>∞</strong>
+                        <span>možností objevovat</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Výzva k akci -->
+        <section class="section-space">
+            <div class="container">
+                <div class="cta-panel">
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-8">
+                            <span class="eyebrow eyebrow-light">VYRAZIT JE SNADNÉ</span>
+                            <h2 class="display-6 fw-bold mt-3">Kam povedou tvoje další kroky?</h2>
+                            <p class="mb-0">Vyber místo, připrav batoh a ulož si plán svého příštího výletu.</p>
+                        </div>
+                        <div class="col-lg-4 text-lg-end">
+                            <a class="btn btn-accent btn-lg" href="kontakt.html">
+                                Naplánovat výlet <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal: Súľovské skaly -->
+        <div class="modal fade" id="sulovModal" tabindex="-1" aria-labelledby="sulovModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-4" id="sulovModalTitle">Súľovské skaly — detail trasy</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavřít"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="assets/img/routes/sulovske-skaly.webp" class="img-fluid rounded-3 mb-4" loading="lazy"
+                             alt="Skalní věže Súľovských skal při pohledu ze Súľovského hradu">
+                        <div class="row row-cols-2 row-cols-md-3 g-3 mb-3">
+                            <div class="col"><span class="detail-label">Lokalita</span><strong>Slovensko · Súľov</strong></div>
+                            <div class="col"><span class="detail-label">Délka</span><strong>cca 10 km</strong></div>
+                            <div class="col"><span class="detail-label">Převýšení</span><strong>cca 520 m</strong></div>
+                            <div class="col"><span class="detail-label">Náročnost</span><strong>Střední</strong></div>
+                            <div class="col"><span class="detail-label">Čas</span><strong>cca 4 hodiny</strong></div>
+                            <div class="col"><span class="detail-label">Nejlepší období</span><strong>jaro–podzim</strong></div>
+                        </div>
+                        <p class="mb-2">
+                            Skalní město nabízí úzké stezky, lesy, výhledy a zajímavé skalní útvary.
+                            Oblíbený okruh může vést přes Gotickou bránu a Súľovský hrad.
+                        </p>
+                        <p class="small text-secondary mb-0">Tip: Na mokrých kamenech bývá kluzko. Zvol pevnou obuv a ověř aktuální stav trasy.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Zavřít</button>
+                        <a class="btn btn-primary" href="trasy.html?trasa=S%C3%BA%C4%BEovsk%C3%A9%20skaly">
+                            Najít v databázi <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal: Kľak -->
+        <div class="modal fade" id="klakModal" tabindex="-1" aria-labelledby="klakModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-4" id="klakModalTitle">Kľak — detail trasy</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavřít"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="assets/img/routes/klak.webp" class="img-fluid rounded-3 mb-4" loading="lazy"
+                             alt="Vápencový vrchol Kľaku s vrcholovým křížem">
+                        <div class="row row-cols-2 row-cols-md-3 g-3 mb-3">
+                            <div class="col"><span class="detail-label">Lokalita</span><strong>Slovensko · Malá Fatra</strong></div>
+                            <div class="col"><span class="detail-label">Délka</span><strong>cca 11 km</strong></div>
+                            <div class="col"><span class="detail-label">Převýšení</span><strong>cca 750 m</strong></div>
+                            <div class="col"><span class="detail-label">Náročnost</span><strong>Těžká</strong></div>
+                            <div class="col"><span class="detail-label">Čas</span><strong>cca 4,5 hodiny</strong></div>
+                            <div class="col"><span class="detail-label">Nejlepší období</span><strong>jaro–podzim</strong></div>
+                        </div>
+                        <p>Výstup na výrazný vrchol Kľaku obvykle vede lesem a končí otevřenými výhledy do okolí.</p>
+                        <p class="small text-secondary mb-0">Tip: Na mokrém povrchu bývají kameny kluzké a na podzim se může objevit sníh.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Zavřít</button>
+                        <a class="btn btn-primary" href="trasy.html?trasa=K%C4%BEak">
+                            Najít v databázi <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal: Praděd -->
+        <div class="modal fade" id="pradedModal" tabindex="-1" aria-labelledby="pradedModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-4" id="pradedModalTitle">Praděd — detail trasy</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavřít"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="assets/img/routes/praded.webp" class="img-fluid rounded-3 mb-4" loading="lazy"
+                             alt="Cesta k vrcholu Pradědu s vysílačem nad horskými loukami">
+                        <div class="row row-cols-2 row-cols-md-3 g-3 mb-3">
+                            <div class="col"><span class="detail-label">Lokalita</span><strong>Česko · Jeseníky</strong></div>
+                            <div class="col"><span class="detail-label">Délka</span><strong>cca 7 km</strong></div>
+                            <div class="col"><span class="detail-label">Převýšení</span><strong>cca 250 m</strong></div>
+                            <div class="col"><span class="detail-label">Náročnost</span><strong>Lehká</strong></div>
+                            <div class="col"><span class="detail-label">Čas</span><strong>cca 2,5 hodiny</strong></div>
+                            <div class="col"><span class="detail-label">Nejlepší období</span><strong>jaro–podzim</strong></div>
+                        </div>
+                        <p>Příjemná varianta výstupu z Ovčárny vede po široké cestě k nejvyššímu vrcholu Moravy.</p>
+                        <p class="small text-secondary mb-0">Tip: Na odkrytém hřebeni může být i v létě chladno a větrno.</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Zavřít</button>
+                        <a class="btn btn-primary" href="trasy.html?trasa=Prad%C4%9Bd">
+                            Najít v databázi <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal: Morskie Oko -->
+        <div class="modal fade" id="morskieOkoModal" tabindex="-1" aria-labelledby="morskieOkoModalTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h2 class="modal-title fs-4" id="morskieOkoModalTitle">Morskie Oko — detail trasy</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zavřít"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="assets/img/routes/morskie-oko.webp" class="img-fluid rounded-3 mb-4" loading="lazy"
+                             alt="Horské jezero Morskie Oko pod tatranskými štíty za ranního světla">
+                        <div class="row row-cols-2 row-cols-md-3 g-3 mb-3">
+                            <div class="col"><span class="detail-label">Lokalita</span><strong>Polsko · Tatry</strong></div>
+                            <div class="col"><span class="detail-label">Délka</span><strong>cca 17 km</strong></div>
+                            <div class="col"><span class="detail-label">Převýšení</span><strong>cca 430 m</strong></div>
+                            <div class="col"><span class="detail-label">Náročnost</span><strong>Střední</strong></div>
+                            <div class="col"><span class="detail-label">Čas</span><strong>cca 5 hodin</strong></div>
+                            <div class="col"><span class="detail-label">Nejlepší období</span><strong>jaro–podzim</strong></div>
+                        </div>
+                        <p>Krásné vysokohorské jezero pod mohutnými tatranskými štíty, dostupné po dlouhé pěší trase.</p>
+                        <p class="small text-secondary mb-0">
+                            Tip: Vyraz brzy, ověř rezervaci parkování a sleduj podmínky v Tatranském národním parku.
+                        </p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Zavřít</button>
+                        <a class="btn btn-primary" href="trasy.html?trasa=Morskie%20Oko">
+                            Najít v databázi <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Patička -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row gy-4 align-items-start">
+                <div class="col-md-5">
+                    <a href="index.html" class="footer-brand"><i class="bi bi-compass me-2" aria-hidden="true"></i>PEAKPATH</a>
+                    <p class="mt-3 mb-0 text-footer">Inspirace na jednodenní túry, výhledy a poctivá dobrodružství za humny.</p>
+                </div>
+                <div class="col-md-4">
+                    <div class="footer-heading">Rychlé odkazy</div>
+                    <div class="d-flex flex-column gap-2">
+                        <a href="trasy.html">Databáze tras</a>
+                        <a href="regiony.html">Kam vyrazit</a>
+                        <a href="vybava.html">Co si sbalit</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="footer-heading">Naplánuj další výlet</div>
+                    <a class="btn btn-outline-light btn-sm mt-2" href="kontakt.html">
+                        Otevřít plánovač <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+
+            <hr class="footer-rule">
+
+            <div class="d-flex flex-column flex-md-row gap-2 justify-content-between small">
+                <span>© 2026 PeakPath · Semestrální projekt</span>
+                <span>Fotografie: Wikimedia Commons · <a href="o-projektu.html#zdroje-fotografii">autoři a licence</a></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Skripty -->
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
